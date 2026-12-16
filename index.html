@@ -72,6 +72,11 @@ pre{margin:0;padding:12px;border-radius:10px;background:var(--bg);border:1px sol
 .score{font-weight:800;font-variant-numeric:tabular-nums}
 .full{width:100%}
 footer{padding:0 0 32px}
+.tablebox{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--muted);font-weight:600}
 @media (max-width:860px){.work{grid-template-columns:1fr}aside.panel{position:static}}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
 </style>
@@ -90,13 +95,37 @@ const st=e=>S[e.id]??={}
 const done=e=>Object.keys(st(e)).length
 const ok=(e,m)=>st(e)[m]===e.qs[m].ans
 
-function overall(){document.getElementById('overall').textContent=D.reduce((s,e)=>s+done(e),0)+' / '+D.reduce((s,e)=>s+e.qs.length,0)+' câu đã làm'}
+const real=()=>D.slice(1), total=()=>real().reduce((s,e)=>s+e.qs.length,0)
+const label=e=>e.title||'Đề '+e.id+' · '+e.name
+const pad=n=>String(n).padStart(2,'0')
+function overall(){document.getElementById('overall').textContent=real().reduce((s,e)=>s+done(e),0)+' / '+total()+' câu đã làm'}
+
+// Groups identical questions across exams (text compared without case and punctuation),
+// tags each question with the exams it appears in, and prepends a virtual exam (id 0)
+// holding one copy of every distinct question, most repeated first.
+function prep(d){
+  const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,''),m=new Map
+  d.forEach(e=>e.qs.forEach((q,k)=>{let key=norm(q.q),g=m.get(key);if(!g)m.set(key,g={q:{...q,img:e.img+'/'+(k+1)},in:[]});if(!g.in.includes(e.id))g.in.push(e.id);q.in=g.in}))
+  const u=[...m.values()].sort((a,b)=>b.in.length-a.in.length)
+  u.forEach(g=>g.q.in=g.in)
+  d.unshift({id:0,term:'Tổng hợp',title:'Tất cả câu không trùng',name:'',qs:u.map(g=>g.q)})
+  return d
+}
+
+function stats(){
+  let u=D[0].qs,by=n=>u.filter(q=>q.in.length===n).length,mx=Math.max(...u.map(q=>q.in.length)),rows=[]
+  for(let n=1;n<=mx;n++)rows.push(`${by(n)} câu có ở ${n} đề`)
+  return `<section class="panel"><h2>Thống kê câu trùng</h2>
+  <span class="muted">${total()} câu trong ${D.length-1} đề, trong đó ${u.length} câu khác nhau (${Math.round((1-u.length/total())*100)}% là câu lặp lại). ${rows.join(' · ')}. Chỉ tính câu trùng nguyên văn.</span>
+  <div class="tablebox"><table><thead><tr><th>Đề</th><th>Số câu</th><th>Có ở đề khác</th><th>Chỉ có ở đề này</th><th>Tỉ lệ trùng</th></tr></thead><tbody>${real().map(e=>{let r=e.qs.filter(q=>q.in.length>1).length
+    return `<tr><td>${esc(e.term)} · ${esc(label(e))}</td><td>${e.qs.length}</td><td>${r}</td><td>${e.qs.length-r}</td><td>${Math.round(r/e.qs.length*100)}%</td></tr>`}).join('')}</tbody></table></div></section>`
+}
 function go(e,m){location.hash='de'+e.id+'-'+(m+1)}
 
 function home(){
-  app.innerHTML=`<div class="intro"><h1>Luyện đề PRM393 có giải thích</h1><span class="muted">Flutter và Dart · ${D.length} đề · ${D.reduce((s,e)=>s+e.qs.length,0)} câu. Chọn đáp án để xem ngay đúng sai và lời giải.</span></div>
+  app.innerHTML=`<div class="intro"><h1>Luyện đề PRM393 có giải thích</h1><span class="muted">Flutter và Dart · ${D.length-1} đề · ${total()} câu, ${D[0].qs.length} câu khác nhau. Chọn đáp án để xem ngay đúng sai và lời giải.</span></div>
   <div class="grid">${D.map((e,k)=>{let n=done(e),right=e.qs.filter((q,m)=>ok(e,m)).length
-    return `<button class="card" type="button" data-exam="${k}"><span class="tag">${esc(e.term)}</span><strong>Đề ${e.id} · ${esc(e.name)}</strong><span class="muted">${e.qs.length} câu${e.dup?' · trùng với đề '+e.dup+' trên trang gốc':''}</span><div class="bar"><i style="width:${n/e.qs.length*100}%"></i></div><span class="muted">${n?`${n}/${e.qs.length} đã làm · ${right} đúng`:'Chưa làm'}</span></button>`}).join('')}</div>`
+    return `<button class="card" type="button" data-exam="${k}"><span class="tag">${esc(e.term)}</span><strong>${esc(label(e))}</strong><span class="muted">${e.id?'':'Mỗi câu chỉ làm một lần, câu hay lặp lại xếp trước · '}${e.qs.length} câu${e.dup?' · trùng với đề '+e.dup+' trên trang gốc':''}</span><div class="bar"><i style="width:${n/e.qs.length*100}%"></i></div><span class="muted">${n?`${n}/${e.qs.length} đã làm · ${right} đúng`:'Chưa làm'}</span></button>`}).join('')}</div>${stats()}`
 }
 
 // Splits "question\ncode" into prose and a code block when the tail looks like code.
@@ -111,15 +140,16 @@ function quiz(){
   if(!errs.length)onlyWrong=false
   let list=onlyWrong?errs:all,prev=list.filter(m=>m<qi).pop(),next=list.find(m=>m>qi)
   let miss=chosen&&chosen!==q.ans
-  app.innerHTML=`<div class="row"><button type="button" data-act="home">← Danh sách đề</button><span class="muted">${esc(e.term)} · Đề ${e.id} · ${esc(e.name)}</span></div>
+  app.innerHTML=`<div class="row"><button type="button" data-act="home">← Danh sách đề</button><span class="muted">${esc(e.term)} · ${esc(label(e))}</span></div>
   <div class="work"><article class="panel">
     <div class="row"><h2>Câu ${qi+1} <span class="muted">/ ${e.qs.length}</span></h2><span class="muted">${q.ans.length>1?'Chọn '+q.ans.length+' đáp án':'Chọn 1 đáp án'}</span></div>
+    ${q.in.length>1?`<span class="tag">Có ở ${q.in.length} đề: ${q.in.map(pad).join(', ')}</span>`:''}
     ${qHtml(q.q)}
     <div class="opts">${Object.entries(q.opts).map(([c,t])=>`<button type="button" class="opt ${show?(q.ans.includes(c)?'right':chosen?.includes(c)?'wrong':''):picks.includes(c)?'sel':''}" data-pick="${c}" ${show?'disabled':''}><b>${c}</b><span>${esc(t)}</span></button>`).join('')}</div>
     ${show?`<div class="why ${miss?'miss':''}" role="status"><b>${chosen?(miss?'Chưa đúng, bạn chọn '+chosen+'. ':'Chính xác. '):''}Đáp án đúng: ${q.ans}</b><p>${esc(q.why)}</p></div>
     ${q.unsure?'<div class="note">Câu này đề chưa rõ hoặc có hơn một lựa chọn hợp lý. Nên đối chiếu thêm với slide môn học.</div>':''}
     ${q.site&&q.site!==q.ans?`<div class="note">Trang gốc ghi đáp án ${esc(q.site)}; lời giải ở đây chọn ${q.ans}.</div>`:''}`:''}
-    <div class="row"><a href="${esc(e.img)}/${qi+1}" target="_blank" rel="noopener">Xem ảnh đề gốc ↗</a>${chosen?'':`<button type="button" data-act="reveal">${revealed?'Ẩn đáp án':'Xem đáp án'}</button>`}</div>
+    <div class="row"><a href="${esc(q.img||e.img+'/'+(qi+1))}" target="_blank" rel="noopener">Xem ảnh đề gốc ↗</a>${chosen?'':`<button type="button" data-act="reveal">${revealed?'Ẩn đáp án':'Xem đáp án'}</button>`}</div>
     ${show?'':`<button type="button" class="primary full" data-act="submit" ${picks?'':'disabled'}>Nộp đáp án</button>`}
     <div class="row"><button type="button" data-go="${prev??''}" ${prev==null?'disabled':''}>← Câu trước</button><button type="button" class="${show?'primary':''}" data-go="${next??''}" ${next==null?'disabled':''}>Câu sau →</button></div>
   </article>
@@ -173,7 +203,7 @@ onkeydown=ev=>{
   else if(/^[a-h]$/i.test(ev.key))pick(ev.key.toUpperCase())
 }
 onhashchange=route
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;route()}).catch(()=>{app.innerHTML='<p>Không tải được bộ câu hỏi. Hãy tải lại trang.</p>'})
+fetch('data.json').then(r=>r.json()).then(d=>{D=prep(d);route()}).catch(()=>{app.innerHTML='<p>Không tải được bộ câu hỏi. Hãy tải lại trang.</p>'})
 </script>
 </body>
 </html>
