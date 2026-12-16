@@ -120,7 +120,8 @@ function quiz(){
     ${q.unsure?'<div class="note">Câu này đề chưa rõ hoặc có hơn một lựa chọn hợp lý. Nên đối chiếu thêm với slide môn học.</div>':''}
     ${q.site&&q.site!==q.ans?`<div class="note">Trang gốc ghi đáp án ${esc(q.site)}; lời giải ở đây chọn ${q.ans}.</div>`:''}`:''}
     <div class="row"><a href="${esc(e.img)}/${qi+1}" target="_blank" rel="noopener">Xem ảnh đề gốc ↗</a>${chosen?'':`<button type="button" data-act="reveal">${revealed?'Ẩn đáp án':'Xem đáp án'}</button>`}</div>
-    <div class="row"><button type="button" data-go="${prev??''}" ${prev==null?'disabled':''}>← Câu trước</button><button type="button" class="primary" data-go="${next??''}" ${next==null?'disabled':''}>Câu sau →</button></div>
+    ${show?'':`<button type="button" class="primary full" data-act="submit" ${picks?'':'disabled'}>Nộp đáp án</button>`}
+    <div class="row"><button type="button" data-go="${prev??''}" ${prev==null?'disabled':''}>← Câu trước</button><button type="button" class="${show?'primary':''}" data-go="${next??''}" ${next==null?'disabled':''}>Câu sau →</button></div>
   </article>
   <aside class="panel">
     <div class="score">${n-errs.length} đúng · ${errs.length} sai · ${e.qs.length-n} chưa làm</div>
@@ -128,16 +129,21 @@ function quiz(){
     <div class="nums">${list.map(m=>`<button type="button" class="${m===qi?'now ':''}${s[m]?(ok(e,m)?'right':'wrong'):''}" data-go="${m}" aria-label="Câu ${m+1}">${m+1}</button>`).join('')}</div>
     <button type="button" class="full" data-act="wrong" ${errs.length?'':'disabled'}>${onlyWrong?'Hiện tất cả câu':'Chỉ xem câu sai ('+errs.length+')'}</button>
     <button type="button" class="full" data-act="reset">${armed?'Bấm lần nữa để xóa kết quả đề này':'Làm lại đề'}</button>
-    <span class="muted">Phím tắt: A đến D để chọn, ← → để chuyển câu.</span>
+    <span class="muted">Phím tắt: A đến D để chọn, Enter để nộp, ← → để chuyển câu.</span>
   </aside></div>`
 }
 
 function pick(c){
   let q=cur.qs[qi],s=st(cur)
   if(s[qi]||revealed||!(c in q.opts))return
-  picks=picks.includes(c)?picks.replace(c,''):[...picks,c].sort().join('')
-  if(picks.length===q.ans.length){s[qi]=picks;save();overall()}
+  picks=q.ans.length===1?(picks===c?'':c):picks.includes(c)?picks.replace(c,''):[...picks,c].sort().join('')
   quiz()
+}
+
+// Locks in the current selection; nothing is recorded before this.
+function submit(){
+  if(!cur||!picks||st(cur)[qi]||revealed)return
+  st(cur)[qi]=picks;save();overall();quiz()
 }
 
 function route(){
@@ -154,6 +160,7 @@ app.onclick=ev=>{
   if(d.exam){let e=D[d.exam],f=e.qs.findIndex((_,m)=>!st(e)[m]);go(e,Math.max(0,f))}
   else if(d.pick)pick(d.pick)
   else if(d.go)go(cur,+d.go)
+  else if(d.act==='submit')submit()
   else if(d.act==='home')location.hash=''
   else if(d.act==='reveal'){revealed=!revealed;picks='';quiz()}
   else if(d.act==='wrong'){onlyWrong=!onlyWrong;let s=st(cur),f=cur.qs.findIndex((_,m)=>s[m]&&!ok(cur,m));if(onlyWrong&&f!==qi)go(cur,f);else quiz()}
@@ -162,6 +169,7 @@ app.onclick=ev=>{
 onkeydown=ev=>{
   if(!cur||ev.ctrlKey||ev.metaKey||ev.altKey)return
   if(ev.key==='ArrowRight'||ev.key==='ArrowLeft')app.querySelector('article .row:last-child button'+(ev.key==='ArrowLeft'?':first-child':':last-child'))?.click()
+  else if(ev.key==='Enter'&&!ev.target.closest('button')){submit()}
   else if(/^[a-h]$/i.test(ev.key))pick(ev.key.toUpperCase())
 }
 onhashchange=route
