@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn thi PRM393 có giải thích</title>
+<meta name="claude:search" content="Trang luyện đề trắc nghiệm PRM393 (Flutter và Dart) gồm 7 đề với 348 câu hỏi dạng chữ. Người học chọn đáp án, xem ngay đúng sai kèm lời giải thích tiếng Việt cho từng câu, xem lại các câu sai và theo dõi tiến độ từng đề. Giao diện sáng tối, bố cục câu hỏi bên trái và bảng số câu bên phải, giống các trang ôn thi trắc nghiệm có lời giải.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: exam list as a grid of cards; quiz as question column + sticky number panel. */
+:root{
+  --bg:#f3f6fa; --surface:#ffffff; --ink:#0f2238; --muted:#5a6b80; --line:#d9e1ea;
+  --accent:#0a5fc2; --accent-soft:#e3effc; --on-accent:#ffffff;
+  --good:#0b7a52; --good-soft:#dff5ea; --bad:#b3243c; --bad-soft:#fde8ec; --warn:#8a5a00; --warn-soft:#fff1cf;
+  --display:"Be Vietnam Pro",system-ui,sans-serif; --body:"Be Vietnam Pro",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1522; --surface:#132132; --ink:#e6eef7; --muted:#93a4b8; --line:#26384d;
+  --accent:#5fb2ff; --accent-soft:#17324f; --on-accent:#06223f;
+  --good:#5fd6a4; --good-soft:#12382c; --bad:#ff8fa3; --bad-soft:#43202a; --warn:#f2c462; --warn-soft:#3c3013; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1522; --surface:#132132; --ink:#e6eef7; --muted:#93a4b8; --line:#26384d;
+  --accent:#5fb2ff; --accent-soft:#17324f; --on-accent:#06223f;
+  --good:#5fd6a4; --good-soft:#12382c; --bad:#ff8fa3; --bad-soft:#43202a; --warn:#f2c462; --warn-soft:#3c3013; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-weight:600}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+.wrap{width:min(1120px,100% - 32px);margin:0 auto}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0}
+.brand{border:0;padding:0;background:none;font:800 20px/1 var(--display);letter-spacing:-.4px}
+.brand span{color:var(--accent)}
+.muted{color:var(--muted);font-size:14px}
+main{padding:24px 0 40px;display:grid;gap:20px}
+h1{font:800 clamp(24px,4vw,34px)/1.15 var(--display);letter-spacing:-.8px;margin:0;text-wrap:balance}
+h2{font:800 20px/1.2 var(--display);margin:0}
+.intro{display:grid;gap:6px;max-width:65ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{display:grid;gap:10px;text-align:left;padding:18px;border-radius:14px;font-weight:400}
+.card strong{font:800 19px/1.2 var(--display)}
+.tag{justify-self:start;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;min-width:0}
+aside.panel{position:sticky;top:12px}
+.q{font-size:17px;font-weight:500;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-width:70ch}
+pre{margin:0;padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font:14px/1.5 var(--mono);overflow-x:auto}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;font-weight:400;white-space:pre-wrap;overflow-wrap:anywhere}
+.opt b{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-weight:800}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opt.right,.opt.wrong{color:var(--ink)}
+.opt.right b{background:var(--good);border-color:var(--good);color:var(--surface)}
+.opt.wrong b{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.why{border-left:4px solid var(--good);background:var(--good-soft);border-radius:0 10px 10px 0;padding:12px 14px;display:grid;gap:6px}
+.why.miss{border-color:var(--bad);background:var(--bad-soft)}
+.why p{margin:0;max-width:68ch}
+.note{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:14px}
+.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
+.nums button{padding:6px 0;font-size:14px;border-radius:8px;font-variant-numeric:tabular-nums}
+.nums .now{outline:2px solid var(--accent);outline-offset:1px}
+.score{font-weight:800;font-variant-numeric:tabular-nums}
+.full{width:100%}
+footer{padding:0 0 32px}
+@media (max-width:860px){.work{grid-template-columns:1fr}aside.panel{position:static}}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><button class="brand" id="home" type="button">PRM393 <span>ôn thi</span></button><span class="muted" id="overall"></span></div></header>
+<main class="wrap" id="app"><p class="muted">Đang tải câu hỏi…</p></main>
+<footer class="wrap muted">Câu hỏi chép lại từ ảnh đề trên FuFlex. Đáp án và lời giải do AI soạn, chỉ để tham khảo. Tiến độ lưu trên trình duyệt này.</footer>
+<script>
+const KEY='prm393-giai-thich-v1', app=document.getElementById('app')
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+let D=[],S={},cur=null,qi=0,picks='',revealed=false,onlyWrong=false,armed=false
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const st=e=>S[e.id]??={}
+const done=e=>Object.keys(st(e)).length
+const ok=(e,m)=>st(e)[m]===e.qs[m].ans
+
+function overall(){document.getElementById('overall').textContent=D.reduce((s,e)=>s+done(e),0)+' / '+D.reduce((s,e)=>s+e.qs.length,0)+' câu đã làm'}
+function go(e,m){location.hash='de'+e.id+'-'+(m+1)}
+
+function home(){
+  app.innerHTML=`<div class="intro"><h1>Luyện đề PRM393 có giải thích</h1><span class="muted">Flutter và Dart · ${D.length} đề · ${D.reduce((s,e)=>s+e.qs.length,0)} câu. Chọn đáp án để xem ngay đúng sai và lời giải.</span></div>
+  <div class="grid">${D.map((e,k)=>{let n=done(e),right=e.qs.filter((q,m)=>ok(e,m)).length
+    return `<button class="card" type="button" data-exam="${k}"><span class="tag">${esc(e.term)}</span><strong>Đề ${e.id} · ${esc(e.name)}</strong><span class="muted">${e.qs.length} câu${e.dup?' · trùng với đề '+e.dup+' trên trang gốc':''}</span><div class="bar"><i style="width:${n/e.qs.length*100}%"></i></div><span class="muted">${n?`${n}/${e.qs.length} đã làm · ${right} đúng`:'Chưa làm'}</span></button>`}).join('')}</div>`
+}
+
+// Splits "question\ncode" into prose and a code block when the tail looks like code.
+function qHtml(t){
+  let k=t.indexOf('\n'), tail=k<0?'':t.slice(k+1)
+  return k>=0&&/[{};=]|=>/.test(tail)?`<p class="q">${esc(t.slice(0,k))}</p><pre>${esc(tail)}</pre>`:`<p class="q">${esc(t)}</p>`
+}
+
+function quiz(){
+  let e=cur,q=e.qs[qi],s=st(e),chosen=s[qi],show=chosen||revealed
+  let all=e.qs.map((_,m)=>m),errs=all.filter(m=>s[m]&&!ok(e,m)),n=done(e)
+  if(!errs.length)onlyWrong=false
+  let list=onlyWrong?errs:all,prev=list.filter(m=>m<qi).pop(),next=list.find(m=>m>qi)
+  let miss=chosen&&chosen!==q.ans
+  app.innerHTML=`<div class="row"><button type="button" data-act="home">← Danh sách đề</button><span class="muted">${esc(e.term)} · Đề ${e.id} · ${esc(e.name)}</span></div>
+  <div class="work"><article class="panel">
+    <div class="row"><h2>Câu ${qi+1} <span class="muted">/ ${e.qs.length}</span></h2><span class="muted">${q.ans.length>1?'Chọn '+q.ans.length+' đáp án':'Chọn 1 đáp án'}</span></div>
+    ${qHtml(q.q)}
+    <div class="opts">${Object.entries(q.opts).map(([c,t])=>`<button type="button" class="opt ${show?(q.ans.includes(c)?'right':chosen?.includes(c)?'wrong':''):picks.includes(c)?'sel':''}" data-pick="${c}" ${show?'disabled':''}><b>${c}</b><span>${esc(t)}</span></button>`).join('')}</div>
+    ${show?`<div class="why ${miss?'miss':''}" role="status"><b>${chosen?(miss?'Chưa đúng, bạn chọn '+chosen+'. ':'Chính xác. '):''}Đáp án đúng: ${q.ans}</b><p>${esc(q.why)}</p></div>
+    ${q.unsure?'<div class="note">Câu này đề chưa rõ hoặc có hơn một lựa chọn hợp lý. Nên đối chiếu thêm với slide môn học.</div>':''}
+    ${q.site&&q.site!==q.ans?`<div class="note">Trang gốc ghi đáp án ${esc(q.site)}; lời giải ở đây chọn ${q.ans}.</div>`:''}`:''}
+    <div class="row"><a href="${esc(e.img)}/${qi+1}" target="_blank" rel="noopener">Xem ảnh đề gốc ↗</a>${chosen?'':`<button type="button" data-act="reveal">${revealed?'Ẩn đáp án':'Xem đáp án'}</button>`}</div>
+    <div class="row"><button type="button" data-go="${prev??''}" ${prev==null?'disabled':''}>← Câu trước</button><button type="button" class="primary" data-go="${next??''}" ${next==null?'disabled':''}>Câu sau →</button></div>
+  </article>
+  <aside class="panel">
+    <div class="score">${n-errs.length} đúng · ${errs.length} sai · ${e.qs.length-n} chưa làm</div>
+    <div class="bar"><i style="width:${n/e.qs.length*100}%"></i></div>
+    <div class="nums">${list.map(m=>`<button type="button" class="${m===qi?'now ':''}${s[m]?(ok(e,m)?'right':'wrong'):''}" data-go="${m}" aria-label="Câu ${m+1}">${m+1}</button>`).join('')}</div>
+    <button type="button" class="full" data-act="wrong" ${errs.length?'':'disabled'}>${onlyWrong?'Hiện tất cả câu':'Chỉ xem câu sai ('+errs.length+')'}</button>
+    <button type="button" class="full" data-act="reset">${armed?'Bấm lần nữa để xóa kết quả đề này':'Làm lại đề'}</button>
+    <span class="muted">Phím tắt: A đến D để chọn, ← → để chuyển câu.</span>
+  </aside></div>`
+}
+
+function pick(c){
+  let q=cur.qs[qi],s=st(cur)
+  if(s[qi]||revealed||!(c in q.opts))return
+  picks=picks.includes(c)?picks.replace(c,''):[...picks,c].sort().join('')
+  if(picks.length===q.ans.length){s[qi]=picks;save();overall()}
+  quiz()
+}
+
+function route(){
+  let m=/^#de(\d+)-(\d+)$/.exec(location.hash),e=m&&D.find(x=>x.id==m[1])
+  picks='';revealed=false;armed=false
+  if(e&&e.qs[m[2]-1]){if(cur!==e)onlyWrong=false;cur=e;qi=m[2]-1;quiz()}else{cur=null;home()}
+  overall();scrollTo(0,0)
+}
+
+document.getElementById('home').onclick=()=>{location.hash=''}
+app.onclick=ev=>{
+  let b=ev.target.closest('button');if(!b||b.disabled)return
+  let d=b.dataset
+  if(d.exam){let e=D[d.exam],f=e.qs.findIndex((_,m)=>!st(e)[m]);go(e,Math.max(0,f))}
+  else if(d.pick)pick(d.pick)
+  else if(d.go)go(cur,+d.go)
+  else if(d.act==='home')location.hash=''
+  else if(d.act==='reveal'){revealed=!revealed;picks='';quiz()}
+  else if(d.act==='wrong'){onlyWrong=!onlyWrong;let s=st(cur),f=cur.qs.findIndex((_,m)=>s[m]&&!ok(cur,m));if(onlyWrong&&f!==qi)go(cur,f);else quiz()}
+  else if(d.act==='reset'){if(!armed){armed=true;quiz()}else{S[cur.id]={};save();onlyWrong=false;armed=false;if(qi)go(cur,0);else route()}}
+}
+onkeydown=ev=>{
+  if(!cur||ev.ctrlKey||ev.metaKey||ev.altKey)return
+  if(ev.key==='ArrowRight'||ev.key==='ArrowLeft')app.querySelector('article .row:last-child button'+(ev.key==='ArrowLeft'?':first-child':':last-child'))?.click()
+  else if(/^[a-h]$/i.test(ev.key))pick(ev.key.toUpperCase())
+}
+onhashchange=route
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;route()}).catch(()=>{app.innerHTML='<p>Không tải được bộ câu hỏi. Hãy tải lại trang.</p>'})
+</script>
+</body>
+</html>
