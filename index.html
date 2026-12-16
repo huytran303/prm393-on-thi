@@ -3,207 +3,571 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ôn thi PRM393 có giải thích</title>
-<meta name="claude:search" content="Trang luyện đề trắc nghiệm PRM393 (Flutter và Dart) gồm 7 đề với 348 câu hỏi dạng chữ. Người học chọn đáp án, xem ngay đúng sai kèm lời giải thích tiếng Việt cho từng câu, xem lại các câu sai và theo dõi tiến độ từng đề. Giao diện sáng tối, bố cục câu hỏi bên trái và bảng số câu bên phải, giống các trang ôn thi trắc nghiệm có lời giải.">
+<title>Giải thích đề PRM393</title>
+<meta name="description" content="Ôn tập PRM393 (Flutter và Dart): 7 đề thi cũ, có bản dịch, đáp án và giải thích từng câu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: exam list as a grid of cards; quiz as question column + sticky number panel. */
+/* Layout: white top bar, 1180px page; home = hero + shortcut tiles + exam grid; learning = question panel beside a 320px progress sidebar. */
 :root{
-  --bg:#f3f6fa; --surface:#ffffff; --ink:#0f2238; --muted:#5a6b80; --line:#d9e1ea;
-  --accent:#0a5fc2; --accent-soft:#e3effc; --on-accent:#ffffff;
-  --good:#0b7a52; --good-soft:#dff5ea; --bad:#b3243c; --bad-soft:#fde8ec; --warn:#8a5a00; --warn-soft:#fff1cf;
-  --display:"Be Vietnam Pro",system-ui,sans-serif; --body:"Be Vietnam Pro",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --paper:#f6f7f2; --card:#ffffff; --ink:#193b33; --muted:#577066; --line:#dce3dc; --well:#f1f5ef;
+  --accent:#145a45; --accent-ink:#ffffff; --accent-soft:#e5f2e8; --lime:#d7f794; --hero:#114e3d; --focus:#e09a2d;
+  --good:#125637; --good-soft:#e1f5e5; --good-line:#87c498;
+  --bad:#9b3a27; --bad-soft:#ffebe5; --bad-line:#e4ac9f;
+  --warn:#8a4f12; --warn-soft:#fff1de;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0b1522; --surface:#132132; --ink:#e6eef7; --muted:#93a4b8; --line:#26384d;
-  --accent:#5fb2ff; --accent-soft:#17324f; --on-accent:#06223f;
-  --good:#5fd6a4; --good-soft:#12382c; --bad:#ff8fa3; --bad-soft:#43202a; --warn:#f2c462; --warn-soft:#3c3013; color-scheme:dark}}
+  --paper:#0d1814; --card:#15241e; --ink:#e4efe9; --muted:#9fb5aa; --line:#2b4237; --well:#1c3027;
+  --accent:#7fd4a8; --accent-ink:#0d1814; --accent-soft:#1d3a2e; --focus:#f0b860;
+  --good:#93e0b3; --good-soft:#163a29; --good-line:#2f7a54;
+  --bad:#ffb0a1; --bad-soft:#47201a; --bad-line:#8c4436;
+  --warn:#f0c273; --warn-soft:#3f2f10; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0b1522; --surface:#132132; --ink:#e6eef7; --muted:#93a4b8; --line:#26384d;
-  --accent:#5fb2ff; --accent-soft:#17324f; --on-accent:#06223f;
-  --good:#5fd6a4; --good-soft:#12382c; --bad:#ff8fa3; --bad-soft:#43202a; --warn:#f2c462; --warn-soft:#3c3013; color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
-button{font:inherit;color:inherit;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-weight:600}
-button:hover:not(:disabled){border-color:var(--accent)}
-button:disabled{opacity:.45;cursor:default}
-button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  --paper:#0d1814; --card:#15241e; --ink:#e4efe9; --muted:#9fb5aa; --line:#2b4237; --well:#1c3027;
+  --accent:#7fd4a8; --accent-ink:#0d1814; --accent-soft:#1d3a2e; --focus:#f0b860;
+  --good:#93e0b3; --good-soft:#163a29; --good-line:#2f7a54;
+  --bad:#ffb0a1; --bad-soft:#47201a; --bad-line:#8c4436;
+  --warn:#f0c273; --warn-soft:#3f2f10; color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font);overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3.3vw,40px);line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:22px;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:17px}
+small{font-size:13px}
+.muted,small{color:var(--muted)}
+[hidden]{display:none!important}
 a{color:var(--accent)}
-.wrap{width:min(1120px,100% - 32px);margin:0 auto}
-header{background:var(--surface);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0}
-.brand{border:0;padding:0;background:none;font:800 20px/1 var(--display);letter-spacing:-.4px}
-.brand span{color:var(--accent)}
-.muted{color:var(--muted);font-size:14px}
-main{padding:24px 0 40px;display:grid;gap:20px}
-h1{font:800 clamp(24px,4vw,34px)/1.15 var(--display);letter-spacing:-.8px;margin:0;text-wrap:balance}
-h2{font:800 20px/1.2 var(--display);margin:0}
-.intro{display:grid;gap:6px;max-width:65ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.card{display:grid;gap:10px;text-align:left;padding:18px;border-radius:14px;font-weight:400}
-.card strong{font:800 19px/1.2 var(--display)}
-.tag{justify-self:start;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600}
-.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--accent)}
+img{max-width:100%}
+
+/* Controls: every control is border-box, never wider than its parent, at least 44px tall. */
+button,select,input{font:inherit;color:inherit;max-width:100%;min-width:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 15px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:600;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+button:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.primary,.primary:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.primary:hover:not(:disabled){filter:brightness(1.1)}
+.mini{min-height:36px;padding:6px 11px;font-size:13.5px}
+.flat{background:none;border-color:transparent}
+.on{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.ic{width:19px;height:19px;flex:none}
+input[type=search],select{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background-color:var(--card)}
+/* Own chevron inside the padding box so the arrow can never be pushed outside the border. */
+select{appearance:none;-webkit-appearance:none;padding-right:38px;text-overflow:ellipsis;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a9186' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;background-size:18px}
+
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+header>div,main{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
+header>div{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand{border:0;padding:0;background:none;font-size:20px;letter-spacing:-.02em;gap:10px}
+.brand:hover:not(:disabled){background:none}
+.brand .ic{width:38px;height:38px;padding:8px;border-radius:11px;background:var(--hero);color:var(--lime)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{font-size:14px;padding:8px 12px}
+main{padding-top:26px;padding-bottom:72px}
+.stack{display:flex;flex-direction:column;gap:18px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.work{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;min-width:0}
-aside.panel{position:sticky;top:12px}
-.q{font-size:17px;font-weight:500;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-width:70ch}
-pre{margin:0;padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font:14px/1.5 var(--mono);overflow-x:auto}
-.opts{display:grid;gap:8px}
-.opt{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;font-weight:400;white-space:pre-wrap;overflow-wrap:anywhere}
-.opt b{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-weight:800}
-.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
-.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
-.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
-.opt.right,.opt.wrong{color:var(--ink)}
-.opt.right b{background:var(--good);border-color:var(--good);color:var(--surface)}
-.opt.wrong b{background:var(--bad);border-color:var(--bad);color:var(--surface)}
-.why{border-left:4px solid var(--good);background:var(--good-soft);border-radius:0 10px 10px 0;padding:12px 14px;display:grid;gap:6px}
-.why.miss{border-color:var(--bad);background:var(--bad-soft)}
-.why p{margin:0;max-width:68ch}
-.note{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:14px}
-.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
-.nums button{padding:6px 0;font-size:14px;border-radius:8px;font-variant-numeric:tabular-nums}
-.nums .now{outline:2px solid var(--accent);outline-offset:1px}
-.score{font-weight:800;font-variant-numeric:tabular-nums}
-.full{width:100%}
-footer{padding:0 0 32px}
-.tablebox{overflow-x:auto}
+.row>*{min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0}
+.cap{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:7px;background:var(--accent-soft);color:var(--accent);max-width:100%}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.good{background:var(--good-soft);color:var(--good)}
+button.tag{min-height:30px;border:0}
+button.tag .ic{width:14px;height:14px}
+.track{height:6px;border-radius:6px;background:var(--well);overflow:hidden}
+.track i{display:block;height:100%;background:var(--good-line);border-radius:6px}
+mark{background:var(--lime);color:#153f30;padding:0 3px;border-radius:3px}
+
+/* Home */
+.hero{background:var(--hero);color:#fff;border-radius:22px;padding:32px 36px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+  background-image:radial-gradient(#9cce9d55 1.2px,transparent 1.3px);background-size:17px 17px}
+.hero .cap{color:#c7e99e}
+.hero p{color:#d7e9df}
+.lime,.lime:hover:not(:disabled){background:var(--lime);border-color:var(--lime);color:#153f30;margin-top:8px;padding:11px 20px}
+.lime:hover:not(:disabled){filter:brightness(1.05)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{justify-content:flex-start;text-align:left;padding:16px;gap:13px;border-radius:15px}
+.tile>span:nth-child(2){flex:1;min-width:0}
+.tile b{display:block;font-size:16px}
+.tile small{font-weight:400}
+.box{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.tile:nth-child(2) .box{background:var(--warn-soft);color:var(--warn)}
+.tile:nth-child(3) .box{background:var(--bad-soft);color:var(--bad)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.exam{justify-content:flex-start;text-align:left;padding:16px 18px;gap:14px;border-radius:15px}
+.exam>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.exam b{font-size:17px}
+.exam small{font-weight:400;font-variant-numeric:tabular-nums}
+.num{flex:none;width:48px;height:52px;border-radius:10px;background:var(--well);display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.filter{width:auto;flex:0 1 190px}
+.foot{font-size:13px;color:var(--muted)}
+.scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 th{font-size:13px;color:var(--muted);font-weight:600}
-@media (max-width:860px){.work{grid-template-columns:1fr}aside.panel{position:static}}
-@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+.question h2,.hit h3{white-space:pre-wrap}
+
+/* Learning */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.question{display:flex;flex-direction:column;gap:14px}
+.question h2{font-size:20px;line-height:1.5;font-weight:600}
+.vi{color:var(--muted);font-size:15px}
+body.novi .vi{display:none}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.option{width:100%;justify-content:flex-start;text-align:left;padding:12px 14px;gap:13px;font-weight:400;line-height:1.5;align-items:flex-start}
+.option>span{flex:1;min-width:0}
+.option .vi{display:block}
+.option b{flex:none;width:32px;height:32px;border-radius:8px;background:var(--well);display:grid;place-items:center}
+.opts{display:flex;flex-direction:column;gap:9px}
+.chosen,.option.chosen:hover{border-color:var(--accent);background:var(--accent-soft)}
+.chosen b{background:var(--accent);color:var(--accent-ink)}
+.ok,.option.ok:hover,.map .ok{background:var(--good-soft);border-color:var(--good-line);color:var(--good)}
+.err,.option.err:hover,.map .err{background:var(--bad-soft);border-color:var(--bad-line);color:var(--bad)}
+div.option{border:1px solid var(--line);border-radius:10px;display:flex}
+.feedback{padding:13px 16px;border-radius:12px;border:1px solid;font-weight:700}
+.why{background:var(--well);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.why p{max-width:72ch}
+.why .cap{margin-top:4px}
+.photo{display:block;max-height:480px;margin:0 auto;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}
+.bar{border-top:1px solid var(--line);padding-top:16px}
+.sidebar{display:flex;flex-direction:column;gap:12px;padding:20px;position:sticky;top:84px}
+.map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.map button{min-height:0;aspect-ratio:1;padding:0;font-size:13px;border-radius:8px;position:relative;font-variant-numeric:tabular-nums}
+.map .now{outline:2px solid var(--accent);outline-offset:1px}
+.map .star::after{content:"";position:absolute;right:3px;top:3px;width:6px;height:6px;border-radius:50%;background:var(--focus)}
+.mark{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+kbd{font:600 12px var(--font);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px}
+.score{font-size:46px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+
+/* Knowledge */
+details.topic{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:0 20px}
+details.topic>summary{cursor:pointer;font-weight:700;font-size:17px;padding:15px 0}
+details.topic[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+details.topic ul{margin:0 0 16px;padding-left:20px;display:flex;flex-direction:column;gap:9px}
+details.topic li{max-width:74ch}
+details.topic li b{color:var(--accent)}
+
+/* Lookup */
+.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.filters input{grid-column:1/-1}
+.check{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:5px 13px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:14px;cursor:pointer}
+.check:has(input:checked){background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.check input{margin:0;accent-color:var(--accent)}
+.hit{display:flex;flex-direction:column;gap:12px}
+.hit h3{font-size:18px;line-height:1.5;font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+
+dialog{border:0;border-radius:16px;padding:14px;max-width:min(96vw,1400px);max-height:92vh;background:var(--card);color:inherit}
+dialog::backdrop{background:#0a1f18d9}
+dialog .row{position:sticky;top:0;left:0;background:var(--card);padding-bottom:10px}
+dialog img{display:block;cursor:zoom-in}
+dialog img.zoom{max-width:none;width:1500px;cursor:zoom-out}
+
+body.noimg [data-a=photo],body.noimg button.tag[data-a=zoom] .ic{display:none}
+body.noimg button.tag[data-a=zoom]{pointer-events:none}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.sidebar{position:static}.map{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media (max-width:680px){
+  header>div,main{padding-left:16px;padding-right:16px}
+  nav{width:100%;flex-wrap:nowrap}nav button{flex:1;padding:8px 4px;font-size:13px;white-space:nowrap}nav .ic{display:none}
+  .bar{flex-wrap:nowrap}.bar button{flex:1;padding:9px 8px}
+  main{padding-top:16px}
+  .hero{padding:24px 20px}
+  .tiles{gap:8px}.tile{flex-direction:column;align-items:flex-start;padding:12px 10px;gap:8px}.tile>.ic{display:none}.tile b{font-size:14px}.box{width:36px;height:36px}
+  .list,.filters{grid-template-columns:minmax(0,1fr)}
+  .panel{padding:16px}.question h2{font-size:18px}.option{padding:11px;gap:10px}
+  .map{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .keys{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><button class="brand" id="home" type="button">PRM393 <span>ôn thi</span></button><span class="muted" id="overall"></span></div></header>
-<main class="wrap" id="app"><p class="muted">Đang tải câu hỏi…</p></main>
-<footer class="wrap muted">Câu hỏi chép lại từ ảnh đề trên FuFlex. Đáp án và lời giải do AI soạn, chỉ để tham khảo. Tiến độ lưu trên trình duyệt này.</footer>
+<header><div>
+  <button class="brand" data-a="nav" data-v="kho-de" id="brand"></button>
+  <nav id="nav" aria-label="Các phần của trang"></nav>
+</div></header>
+<main>
+  <div id="app" class="stack"></div>
+
+  <section id="know" class="stack" hidden>
+    <div class="stack" style="gap:6px">
+      <div class="cap">Flutter &amp; Dart</div>
+      <h1>Kiến thức cốt lõi cho 7 đề</h1>
+      <p class="muted">Đọc phần này trước, rồi vào Kho đề để làm từng đề.</p>
+    </div>
+    <div><button data-a="expand" id="expand">Mở tất cả chủ đề</button></div>
+<details class="topic" open><summary>Mẹo làm bài chung</summary><ul>
+<li><mark>Trong 236 câu, đáp án <b>B</b> đúng 162 lần (69%), <b>C</b> 57 lần, <b>A</b> 16 lần, <b>D</b> chỉ 1 lần</mark> (câu status code 500). Khi bí hoàn toàn, chọn B; gần như không bao giờ chọn D.</li>
+<li>Đáp án đúng thường là <b>lựa chọn dài và cụ thể nhất</b> (158/236 câu): câu mô tả đầy đủ cơ chế gần như luôn đúng, ba lựa chọn còn lại ngắn và lạc đề.</li>
+<li>Kiểu nhiễu lặp lại nhiều nhất: ba đáp án sai thuộc <b>lĩnh vực khác hẳn</b> với câu hỏi (hỏi về state thì nhiễu là "Improve animations", "Change theme", "Handle navigation", "Managing databases"). Loại các lựa chọn lạc chủ đề trước, thường chỉ còn một.</li>
+<li>Kiểu nhiễu thứ hai: <b>tên bịa nghe hợp lý</b> hoặc tên mượn từ nền tảng khác: <code>updateState()</code>, <code>refresh()</code>, <code>jsonParse()</code>, <code>jsonStringify()</code>, <code>putInt()</code>, <code>saveInt()</code>, <code>Promise&lt;String&gt;</code>, <code>Task&lt;String&gt;</code>, <code>PasswordField</code>, <code>flutter check</code>. Chỉ chọn tên có thật trong Flutter/Dart.</li>
+<li>Câu hỏi dạng "Why ...?" gần như luôn có đáp án là một lợi ích kỹ thuật phần mềm chung: <b>maintainability</b>, <b>avoid blocking the UI thread</b>, <b>reduce unnecessary rebuilds</b>, <b>easier testing</b>, <b>prevent memory leaks</b>, <b>type safety</b>.</li>
+<li>Các đề lặp lại nhau rất nhiều: bốn đề đầu đã chứa 200 câu khác nhau, các đề sau chỉ thêm 6 đến 17 câu mới mỗi đề. Cùng một ý được hỏi lại bằng câu chữ khác (Flutter là gì, ngôn ngữ Dart, <code>setState()</code>, hot reload, const widget, Scaffold, build APK), nên thuộc ý là trả lời được mọi biến thể.</li>
+</ul></details>
+
+<details class="topic"><summary>1. Dart cơ bản</summary><ul>
+<li><b>Dart</b> là ngôn ngữ duy nhất dùng để viết ứng dụng Flutter (không phải Java, Kotlin, Swift, JavaScript). Dart là ngôn ngữ đa dụng tối ưu cho UI, dùng để viết cả giao diện lẫn logic ứng dụng. <b>main()</b> là điểm vào bắt buộc của chương trình.</li>
+<li><mark><b>const</b> là hằng số biết tại thời điểm biên dịch; <b>final</b> gán một lần rồi cố định, giá trị có thể xác định lúc chạy.</mark> <code>var</code> và <code>static</code> không tạo hằng số.</li>
+<li><b>Null safety</b> ngăn lỗi tham chiếu null ngay lúc biên dịch. Dấu <b>?</b> sau kiểu cho biết biến được phép mang giá trị null. Biến non-nullable chưa khởi tạo gây <b>lỗi compile-time</b>, không phải lỗi runtime và không tự thành null.</li>
+<li><b>List</b>: tập hợp có thứ tự. <b>Set</b>: không chứa phần tử trùng, in ra bằng ngoặc nhọn, ví dụ <code>Set&lt;int&gt; s = {1,2,2,3}</code> in ra <code>{1, 2, 3}</code>. <b>Map</b>: lưu các cặp key-value.</li>
+<li><b>Class</b> là bản thiết kế (blueprint) để tạo object; class và object là nền tảng lập trình hướng đối tượng của Dart. <b>Abstract class</b> định nghĩa cấu trúc và buộc lớp con cài đặt các phương thức; nó không tạo được instance và không phải cơ chế đa kế thừa.</li>
+<li><b>Generics</b> cho phép viết thành phần tái sử dụng được mà vẫn an toàn kiểu lúc biên dịch (ví dụ List&lt;int&gt;). Đừng nhầm với Mixins, Futures, Streams.</li>
+<li><b>Packages và imports</b> tổ chức code thành các thư viện tái sử dụng. Từ khóa <b>as</b> đặt tiền tố (namespace) cho thư viện được import để tránh trùng tên; <code>show</code> và <code>hide</code> chỉ lọc tên, <code>deferred</code> là tải trễ.</li>
+</ul></details>
+
+<details class="topic"><summary>2. Widget và giao diện</summary><ul>
+<li><b>Flutter</b> là UI toolkit để dựng ứng dụng biên dịch native từ một codebase duy nhất cho Android, iOS, web và desktop, nhờ đó giảm công phát triển và bảo trì. Flutter không phải hệ điều hành, ngôn ngữ hay cơ sở dữ liệu.</li>
+<li><mark><b>Widget</b> là mô tả bất biến (immutable) của giao diện nên rất nhẹ; widget không được sửa mà được tạo lại.</mark> UI là một <b>widget tree</b> phân cấp, không dùng XML hay HTML/CSS. <b>build()</b> trả về cây widget mô tả UI, không trả về pixel. Ghép (compose) widget cho khả năng tái sử dụng code và giao diện nhất quán.</li>
+<li><b>StatelessWidget</b> không có trạng thái thay đổi; <b>StatefulWidget</b> giữ trạng thái có thể đổi trong vòng đời, và trạng thái đó nằm trong lớp <b>State</b> chứ không nằm trong lớp widget. <b>BuildContext</b> xác định vị trí của widget trong cây. Hiểu vòng đời widget để quản lý việc cập nhật UI đúng cách.</li>
+<li><b>MaterialApp</b> là widget gốc của ứng dụng và là nơi áp theme cho toàn app. <b>Scaffold</b> là khung một màn hình Material (AppBar, body); nội dung chính đặt ở thuộc tính <b>body</b>. <b>Container</b> dùng cho layout, trang trí và định vị. <b>Image.asset</b> hiển thị ảnh trong bundle đã khai báo ở <code>pubspec.yaml</code>.</li>
+<li><b>ThemeData</b> định nghĩa style, màu và theme component cho toàn ứng dụng. Bật dark mode bằng <code>themeMode: ThemeMode.dark</code> trong MaterialApp. Theo đề: nên tùy biến theme trong giai đoạn thiết kế UI/UX.</li>
+<li><b>Form</b> gom nhiều trường nhập và quản lý việc validate chung. <b>TextFormField</b> là TextField có kèm validation. Validate thất bại thì hiện thông báo lỗi, form không được gửi. <b>onSaved</b> lưu giá trị của trường; <code>reset()</code> xóa trắng mọi trường. Form tồn tại để thu thập dữ liệu người dùng; nhãn rõ ràng và phản hồi kịp thời làm form dễ dùng.</li>
+<li><b>TextField</b> ẩn ký tự mật khẩu bằng thuộc tính <code>obscureText: true</code> (ObscureText, PasswordField, SecureInput không phải widget). <b>TextEditingController</b> quản lý giá trị văn bản đang nhập. <code>TextInputType.emailAddress</code> hiện bàn phím phù hợp cho email.</li>
+<li><b>Implicit animation</b> là animation không cần controller: <b>AnimatedContainer</b>, <b>AnimatedPadding</b> (đổi padding), <b>AnimatedSwitcher</b> (chuyển giữa hai widget). <b>Explicit animation</b> cần <b>AnimationController</b> để điều khiển phát, dừng, đảo chiều.</li>
+<li><b>Tween</b> định nghĩa khoảng giá trị đầu và cuối. <b>CurvedAnimation</b> áp đường cong chuyển động; <code>Curves.bounceOut</code> tạo hiệu ứng nảy. <b>AnimatedBuilder</b> tự rebuild theo từng tick của animation. <b>vsync</b> giúp tiết kiệm tài nguyên animation (không chạy khi widget không hiển thị). Phải <code>dispose()</code> controller để tránh rò rỉ bộ nhớ.</li>
+</ul></details>
+
+<details class="topic"><summary>3. Bố cục và cuộn</summary><ul>
+<li><b>Column</b> xếp con theo chiều dọc, <b>Row</b> theo chiều ngang, <b>Stack</b> cho các con chồng lên nhau, <b>GridView</b> hiển thị dạng lưới.</li>
+<li><mark><b>crossAxisAlignment</b> căn theo trục phụ: trong Column là căn theo chiều ngang, trong Row là căn theo chiều dọc.</mark> Trục chính do <code>mainAxisAlignment</code> điều khiển.</li>
+<li><b>SizedBox</b> là cách chuẩn để tạo khoảng trống kích thước cố định. <b>Padding</b> thêm khoảng đệm bao quanh con của nó; theo đề: "adds space inside a widget", không phải "between widgets".</li>
+<li><b>ListView.builder</b> dựng item theo kiểu lazy, chỉ tạo những item đang hiển thị, nên hợp với danh sách dài hoặc động. SingleChildScrollView và Column dựng toàn bộ con cùng lúc.</li>
+<li><b>Sliver</b> là một phần của vùng cuộn. <b>CustomScrollView</b> ghép các sliver để tạo hiệu ứng cuộn tùy biến và cho app bar tương tác với nội dung cuộn.</li>
+<li><b>SliverAppBar</b> là app bar co giãn và cuộn theo nội dung. <b>SliverList</b> hiển thị danh sách cuộn, <b>SliverGrid</b> hiển thị lưới.</li>
+<li><b>GridTile</b> là một ô trong GridView có cấu trúc header, nội dung và footer.</li>
+</ul></details>
+
+<details class="topic"><summary>4. Quản lý trạng thái</summary><ul>
+<li><mark><b>setState()</b> báo cho framework biết trạng thái nội bộ của StatefulWidget đã đổi và kích hoạt rebuild.</mark> Nó không lưu dữ liệu, không điều hướng, không khởi động lại app. Flutter rebuild khi state thay đổi, không phải ở mọi frame; đó là mô hình UI <b>reactive</b>.</li>
+<li>Gọi <code>setState()</code> quá nhiều gây rebuild không cần thiết. Giữ state <b>càng cục bộ càng tốt</b> và cập nhật <b>fine-grained</b> để giảm rebuild; <b>rebuild scope optimization</b> là giới hạn việc rebuild vào đúng các widget bị ảnh hưởng.</li>
+<li><b>Lifting state up</b> (state hoisting) đưa state lên widget cha chung để chia sẻ giữa các widget và tránh trùng lặp state. <b>Single source of truth</b> nghĩa là state được tập trung ở một nơi. Quản lý state sai dẫn đến UI không nhất quán.</li>
+<li><b>Provider</b> dùng cho state toàn cục hoặc dùng chung; <code>setState()</code> chỉ hợp với state cục bộ đơn giản. <b>Riverpod</b> hơn Provider ở chỗ an toàn lúc biên dịch và đọc provider không phụ thuộc vào widget tree.</li>
+<li><b>BLoC</b> = Business Logic Component, gói <b>flutter_bloc</b>, dựa trên <b>Stream</b>. <b>Event</b> đi vào để kích hoạt thay đổi; <b>State</b> là đầu ra. <b>Cubit</b> là BLoC đơn giản hóa, không dùng event.</li>
+<li>State trong BLoC phải <b>bất biến</b> để thay đổi trạng thái dự đoán được. Theo đề: BLoC là pattern cho state management có khả năng mở rộng và hợp với nhóm lớn vì cho một kiến trúc chuẩn hóa. Tách UI khỏi logic state để dễ bảo trì.</li>
+<li><b>const widget</b> giảm rebuild không cần thiết và tăng hiệu năng. Chia nhỏ widget cải thiện hiệu năng render. Nguyên nhân chậm điển hình: chạy logic nặng trong <code>build()</code>. Mục tiêu tối ưu là UI mượt và phản hồi nhanh.</li>
+<li><b>RepaintBoundary</b> cô lập việc vẽ của một widget để thay đổi bên trong không buộc widget cha vẽ lại; theo đề: đây cũng là đáp án cho "widget giúp tránh rebuild phần UI không đổi".</li>
+</ul></details>
+
+<details class="topic"><summary>5. Điều hướng</summary><ul>
+<li><mark><b>Navigator</b> quản lý các màn hình theo kiểu ngăn xếp: <code>push</code> mở màn hình mới, <code>pop</code> đóng màn hình hiện tại.</mark></li>
+<li>Truyền dữ liệu <b>sang màn hình mới</b> qua tham số constructor. Trả dữ liệu <b>về màn hình trước</b> bằng cách đưa giá trị vào <code>Navigator.pop(context, value)</code>.</li>
+<li><b>onGenerateRoute</b> trong MaterialApp xử lý named route có tham số phức tạp lúc chạy. <code>initialRoute</code> chỉ chọn route đầu tiên, <code>onUnknownRoute</code> xử lý route không tồn tại.</li>
+<li><b>context</b> cần cho điều hướng vì nhờ nó mới truy cập được Navigator (<code>Navigator.of(context)</code>).</li>
+<li>Theo đề: pattern bảo vệ các route cần đăng nhập tên là <b>Guard</b>. Logic điều hướng cần tổ chức gọn gàng để dễ bảo trì.</li>
+</ul></details>
+
+<details class="topic"><summary>6. Bất đồng bộ</summary><ul>
+<li><mark>Hàm bất đồng bộ trả về <b>Future&lt;T&gt;</b>, ví dụ Future&lt;String&gt;; Dart không có Promise hay Task.</mark> <b>await</b> tạm dừng cho tới khi Future hoàn thành; <code>async</code> chỉ đánh dấu hàm.</li>
+<li>Gọi API và thao tác cơ sở dữ liệu phải bất đồng bộ với cùng một lý do: <b>không chặn UI thread</b>.</li>
+<li>Tác vụ tính toán nặng chạy trong <b>Isolate</b> riêng để không làm đơ luồng UI chính.</li>
+<li><b>FutureBuilder</b> dựng UI từ kết quả một lần của Future: phản hồi API, dữ liệu đọc từ local storage.</li>
+<li><b>StreamBuilder</b> dựng lại UI theo dòng dữ liệu liên tục; theo đề: dùng cho thay đổi trạng thái đăng nhập (auth state). <b>Stream</b> cũng là nền của BLoC.</li>
+</ul></details>
+
+<details class="topic"><summary>7. Mạng và API</summary><ul>
+<li><b>API</b> là kênh giao tiếp giữa app và server. <b>REST</b> = Representational State Transfer; định dạng dữ liệu phổ biến nhất là <b>JSON</b>. Trong gói <code>http</code>, lớp <b>Client</b> dùng để gửi request.</li>
+<li><b>GET</b> lấy dữ liệu, <b>POST</b> gửi dữ liệu mới. Status code: <b>200</b> thành công, <b>404</b> không tìm thấy tài nguyên, <b>500</b> lỗi server.</li>
+<li><mark><b>jsonDecode()</b> chuyển chuỗi JSON thành Map; <b>jsonEncode()</b> chuyển Map thành chuỗi JSON.</mark> Parse JSON là chuyển JSON thành object Dart; ánh xạ response sang <b>model</b> để có type safety.</li>
+<li><b>Pagination</b> tải dữ liệu theo từng trang để xử lý tập dữ liệu lớn hiệu quả. <b>HTTPS</b> là thực hành tăng bảo mật API; không hardcode key.</li>
+<li><b>Authentication</b> là xác minh danh tính người dùng, quan trọng vì bảo vệ dữ liệu người dùng. Đăng nhập thành công thì phiên (session) bắt đầu; <b>logout</b> kết thúc phiên một cách an toàn. <b>Firebase Authentication</b> là dịch vụ đơn giản hóa việc cài đặt.</li>
+<li><b>Token</b> là thông tin truy cập tạm thời; <b>JWT</b> = JSON Web Token; <b>refresh token</b> gia hạn phiên mà không cần đăng nhập lại. Token gửi trong header <b>Authorization</b>.</li>
+<li>Theo đề: logic xác thực thuộc <b>Service layer</b>; trạng thái đăng nhập phải tập trung một chỗ để kiểm soát truy cập nhất quán; mã hóa thông tin đăng nhập, không lưu mật khẩu cục bộ, không hardcode token.</li>
+</ul></details>
+
+<details class="topic"><summary>8. Lưu trữ cục bộ</summary><ul>
+<li>Local storage dùng để <b>lưu bền dữ liệu người dùng</b> giữa các lần mở app.</li>
+<li><mark><b>SharedPreferences</b> (gói <code>shared_preferences</code>) lưu key-value đơn giản với kiểu nguyên thủy như cài đặt theme; không hợp với dữ liệu lớn hoặc phức tạp.</mark> Ghi số nguyên bằng <code>setInt()</code>, đọc bằng các hàm <code>get</code> (<code>get()</code>, <code>getInt()</code>).</li>
+<li><b>SQLite</b> qua plugin <b>sqflite</b> dành cho dữ liệu có cấu trúc: hỗ trợ truy vấn, lọc và quan hệ giữa các bảng, nên được chọn cho ứng dụng phức tạp. Firebase, MongoDB, MySQL không phải cơ sở dữ liệu cục bộ trong ngữ cảnh đề.</li>
+<li><b>Hive</b> là kho lưu trữ NoSQL cục bộ, gọn nhẹ.</li>
+<li>Token và dữ liệu phiên nhạy cảm lưu trong <b>secure storage</b> có mã hóa (<code>flutter_secure_storage</code>), không lưu trong SharedPreferences, biến toàn cục, file JSON hay SQLite dạng plain text.</li>
+<li>Đọc dữ liệu cục bộ là thao tác bất đồng bộ, hiển thị bằng <b>FutureBuilder</b>. Theo đề: <b>Repository pattern</b> tách logic lưu trữ khỏi UI.</li>
+</ul></details>
+
+<details class="topic"><summary>9. Kiến trúc và tổ chức code</summary><ul>
+<li><mark><b>Separation of Concerns</b>: mỗi phần code giữ một trách nhiệm riêng, tách bạch tầng UI, business logic và xử lý dữ liệu.</mark> Kiến trúc ứng dụng tồn tại để tổ chức cấu trúc code.</li>
+<li><b>Repository pattern</b> là lớp trừu tượng phía trên các nguồn dữ liệu (API, database), đưa ra một API gọn cho phần còn lại và tách tầng presentation khỏi nguồn dữ liệu.</li>
+<li><b>Dependency Injection</b> giảm phụ thuộc chặt và làm code dễ test hơn. <b>Clean architecture</b> giúp bảo trì và kiểm thử dễ hơn.</li>
+<li>Theo đề: nên chọn kiến trúc sớm để giảm chi phí refactor về sau. <b>Technical debt</b> là chi phí tương lai của các quyết định thiết kế kém.</li>
+<li><b>Git</b> là công cụ version control phổ biến, dùng để theo dõi và quản lý thay đổi code. Tài liệu giúp bảo trì và giúp người mới nhập cuộc. Thu thập yêu cầu thuộc pha <b>Analysis</b>.</li>
+<li>Kiến trúc Flutter gồm ba tầng: <b>Framework</b> (Dart, cung cấp UI component và logic render), <b>Engine</b> (C++ với Skia, chịu trách nhiệm vẽ), <b>Embedder</b> (gắn với từng nền tảng). Flutter tự vẽ UI bằng engine, không dùng native UI component.</li>
+<li>Theo đề cương môn học: Chapter 13 (tối ưu hiệu năng) là phần Plus vì app vẫn chạy được mà không cần tối ưu sâu; Chapter 14 (triển khai) là phần Plus vì app có thể được kiểm thử mà không cần phát hành.</li>
+</ul></details>
+
+<details class="topic"><summary>10. Nền tảng, công cụ và kiểm thử</summary><ul>
+<li><b>Flutter SDK</b> cung cấp công cụ và thư viện để phát triển; phải cài SDK trước lần chạy đầu tiên. <b>flutter doctor</b> kiểm tra cài đặt và môi trường. Chạy thử app cần emulator hoặc thiết bị thật; việc đầu tiên sau khi tạo project là chạy app mặc định.</li>
+<li><b>pubspec.yaml</b> quản lý dependencies và assets tĩnh của project.</li>
+<li><mark><b>Hot reload</b> nạp code mới vào Dart VM và giữ nguyên state hiện tại, nên thấy thay đổi UI gần như tức thì;</mark> <b>hot restart</b> khởi động lại app và mất state. Hot reload không cải thiện hiệu năng runtime và không phát hành app.</li>
+<li><b>Unit test</b> kiểm tra từng hàm hoặc class và chạy nhanh nhất. <b>Widget test</b> kiểm tra thành phần UI. <b>Integration test</b> kiểm tra hành vi end-to-end, kể cả luồng điều hướng, và theo kim tự tháp kiểm thử thì dùng ít nhất. <b>Golden test</b> so sánh hình ảnh UI để bảo đảm giao diện nhất quán.</li>
+<li>Gói kiểm thử là <b>flutter_test</b>; khai báo một test case bằng hàm <code>test()</code> (còn <code>expect()</code> là để so sánh kết quả). <b>Test isolation</b> là các test case độc lập với nhau. Test bảo đảm chất lượng và tính đúng đắn, và cho phép refactor mà không làm hỏng chức năng.</li>
+<li><b>DevTools</b> là đáp án cho cả phân tích hiệu năng UI lẫn debug network request (không chọn Inspector). <b>Firebase Crashlytics</b> ghi log và báo cáo crash ở môi trường production.</li>
+<li>Bản release là bản chuẩn bị để phân phối: <code>flutter build apk</code> (mặc định là release, có thể thêm <code>--release</code>) tạo APK; <code>flutter build appbundle</code> tạo App Bundle để tải lên Google Play. Trước khi phát hành Android phải <b>ký bằng keystore</b> và giữ signing key an toàn. <b>Build flavors</b> cho nhiều cấu hình của cùng một app.</li>
+<li><b>Local notification</b> phát sinh ngay trên thiết bị, không cần mạng, dùng gói <b>flutter_local_notifications</b>. Push/remote notification đến từ server (<code>firebase_messaging</code>) và mang dữ liệu tùy biến dưới dạng payload JSON/Map key-value.</li>
+<li><b>Internationalization (i18n)</b> là thiết kế app sao cho có thể thích ứng nhiều ngôn ngữ và vùng mà không đổi cấu trúc; <b>Localization (l10n)</b> là việc điều chỉnh app cho từng ngôn ngữ và vùng cụ thể.</li>
+</ul></details>
+
+  </section>
+
+  <section id="find" class="stack" hidden>
+    <h1>Tra cứu câu hỏi</h1>
+    <div class="filters">
+      <input type="search" id="search" placeholder="Từ khóa tiếng Anh hoặc tiếng Việt, ví dụ: Navigator" aria-label="Tìm câu hỏi">
+      <select id="exam" aria-label="Lọc theo đề"><option value="">Tất cả đề</option></select>
+      <select id="topic" aria-label="Lọc theo chủ đề"><option value="">Mọi chủ đề</option></select>
+    </div>
+    <div class="row" style="justify-content:flex-start">
+      <label class="check"><input type="checkbox" id="rep"> Câu lặp lại</label>
+      <label class="check"><input type="checkbox" id="diff"> Đáp án cần lưu ý</label>
+      <span class="muted" id="count" style="margin-left:auto"></span>
+    </div>
+    <div id="hits" class="stack" style="gap:14px"></div>
+    <div><button data-a="more" id="more">Hiện thêm câu</button></div>
+  </section>
+</main>
+<dialog id="viewer" aria-label="Ảnh đề gốc">
+  <div class="row"><b>Ảnh đề gốc · bấm vào ảnh để phóng to</b><button class="mini" data-a="closeViewer">Đóng</button></div>
+  <img id="large" alt="Ảnh đề gốc của câu hỏi">
+</dialog>
 <script>
-const KEY='prm393-giai-thich-v1', app=document.getElementById('app')
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
-let D=[],S={},cur=null,qi=0,picks='',revealed=false,onlyWrong=false,armed=false
-try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-const st=e=>S[e.id]??={}
-const done=e=>Object.keys(st(e)).length
-const ok=(e,m)=>st(e)[m]===e.qs[m].ans
+const NAMES=["FA26 · FE 470875", "FA26 · RE 179867", "SU26 · B5 FE", "SU26 · FE", "SU26 · FE RE", "SP26 · B5 FE", "SP26 · FE"];
+const TOPICS={dart:'Dart cơ bản',widgets:'Widget & giao diện',layout:'Bố cục & cuộn',state:'Quản lý trạng thái',navigation:'Điều hướng',async:'Bất đồng bộ',network:'Mạng & API',storage:'Lưu trữ cục bộ',architecture:'Kiến trúc & tổ chức code',platform:'Nền tảng & công cụ',other:'Khác'};
+const CONF={high:['Đáp án chắc chắn','good'],medium:['Đáp án khá chắc',''],low:['Đáp án chưa chắc, nên đối chiếu','warn']};
+const SETS={uniq:'Toàn bộ câu',rep:'Câu lặp lại',bad:'Cần ôn lại',saved:'Đã lưu'};
+const PATHS={book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',search:'M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',star:'M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5z',arrow:'M4 12h16m-6-6 6 6-6 6',next:'M9 5l7 7-7 7',back:'M15 5l-7 7 7 7',layers:'M2 7l10-5 10 5-10 5z M2 12l10 5 10-5M2 17l10 5 10-5',repeat:'M3 11V9a3 3 0 0 1 3-3h14m-4-4 4 4-4 4M21 13v2a3 3 0 0 1-3 3H4m4-4-4 4 4 4',undo:'M3 4v6h6 M3 10a9 9 0 1 1 2 8',img:'M3 3h18v18H3zM3 17l5-5 4 4 3-3 6 6M16 8h.1',check:'M3 12l6 6L21 6',bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5V15h8v-1.5A6 6 0 0 0 12 3z',lang:'M3 6h10M8 4v2M5 6c.5 4 3 7 7 8M11 6c-.5 4-3 7-7 8M13 20l4-9 4 9M14.5 17h5'};
+const ABC='ABCDEF',PAGE=30,KEY='prm393-v2';
+const $=id=>document.getElementById(id);
+const icon=k=>`<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="${PATHS[k]}"/></svg>`;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase();
+const btn=(html,a,v='',cls='',dis=false)=>`<button class="${cls}" data-a="${a}" data-v="${v}" ${dis?'disabled':''}>${html}</button>`;
+const track=(v,n)=>`<div class="track"><i style="width:${n?100*v/n:0}%"></i></div>`;
+const exOf=id=>+id.split('-')[0],noOf=id=>+id.split('-')[1];
+const label=id=>NAMES[exOf(id)]+' · câu '+noOf(id);
+const img=id=>'img/'+id+'.webp';
 
-const real=()=>D.slice(1), total=()=>real().reduce((s,e)=>s+e.qs.length,0)
-const label=e=>e.title||'Đề '+e.id+' · '+e.name
-const pad=n=>String(n).padStart(2,'0')
-function overall(){document.getElementById('overall').textContent=real().reduce((s,e)=>s+done(e),0)+' / '+total()+' câu đã làm'}
+// Saved in this browser only. done[id]={s:chosen letters,ok}, marks[id], pos[exam]=last index, last=last exam.
+let S={marks:{},done:{},pos:{},last:0,vi:true},memory=false;
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch{memory=true}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{memory=true}};
 
-// Groups identical questions across exams (text compared without case and punctuation),
-// tags each question with the exams it appears in, and prepends a virtual exam (id 0)
-// holding one copy of every distinct question, most repeated first.
-function prep(d){
-  const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,''),m=new Map
-  d.forEach(e=>e.qs.forEach((q,k)=>{let key=norm(q.q),g=m.get(key);if(!g)m.set(key,g={q:{...q,img:e.img+'/'+(k+1)},in:[]});if(!g.in.includes(e.id))g.in.push(e.id);q.in=g.in}))
-  const u=[...m.values()].sort((a,b)=>b.in.length-a.in.length)
-  u.forEach(g=>g.q.in=g.in)
-  d.unshift({id:0,term:'Tổng hợp',title:'Tất cả câu không trùng',name:'',qs:u.map(g=>g.q)})
-  return d
+let DATA=[],BY={},mode=0,arr=[],i=0,sel='',photo=false,draft=false,page=0,screen='home',filter='all',limit=PAGE,armed=false;
+const exam=d=>Array.from({length:60},(_,k)=>d+'-'+(k+1)).filter(id=>BY[id]);
+const wrong=()=>Object.keys(S.done).filter(id=>BY[id]&&S.done[id].ok===false);
+const saved=()=>Object.keys(S.marks).filter(id=>BY[id]&&S.marks[id]);
+const count=a=>a.filter(id=>S.done[id]).length;
+const title=m=>NAMES[m]||SETS[m];
+
+// A question as one exam prints it: that exam's option order, with the answer letters remapped to match its photo.
+function view(id){
+  const x=BY[id],p=x.perm?.[id]||ABC.slice(0,Object.keys(x.o).length);
+  return {x,opts:[...p].map((k,j)=>[ABC[j],x.o[k],x.vi_opts?.[k]]),answer:[...p].map((k,j)=>x.answer.includes(k)?ABC[j]:'').join('')};
+}
+function why(id){
+  const {x,answer}=view(id),c=CONF[x.confidence]||CONF.medium;
+  const note=x.agrees===false?'Khác đáp án gợi ý trên web ôn tập gốc.':x.agrees==null?'Web ôn tập gốc không có đáp án cho câu này.':'';
+  return `<div class="why"><div class="chips"><b>Đáp án ${[...answer].join(', ')}</b><span class="tag ${c[1]}">${c[0]}</span>${note?`<span class="tag warn">${note}</span>`:''}</div>
+<div class="cap">Vì sao đúng</div><p>${esc(x.explain)}</p>${x.wrong?`<div class="cap">Vì sao các phương án khác sai</div><p>${esc(x.wrong)}</p>`:''}</div>`;
 }
 
-function stats(){
-  let u=D[0].qs,by=n=>u.filter(q=>q.in.length===n).length,mx=Math.max(...u.map(q=>q.in.length)),rows=[]
-  for(let n=1;n<=mx;n++)rows.push(`${by(n)} câu có ở ${n} đề`)
-  return `<section class="panel"><h2>Thống kê câu trùng</h2>
-  <span class="muted">${total()} câu trong ${D.length-1} đề, trong đó ${u.length} câu khác nhau (${Math.round((1-u.length/total())*100)}% là câu lặp lại). ${rows.join(' · ')}. Chỉ tính câu trùng nguyên văn.</span>
-  <div class="tablebox"><table><thead><tr><th>Đề</th><th>Số câu</th><th>Có ở đề khác</th><th>Chỉ có ở đề này</th><th>Tỉ lệ trùng</th></tr></thead><tbody>${real().map(e=>{let r=e.qs.filter(q=>q.in.length>1).length
-    return `<tr><td>${esc(e.term)} · ${esc(label(e))}</td><td>${e.qs.length}</td><td>${r}</td><td>${e.qs.length-r}</td><td>${Math.round(r/e.qs.length*100)}%</td></tr>`}).join('')}</tbody></table></div></section>`
+/* ---------- Shell ---------- */
+$('brand').innerHTML=icon('book')+'PRM393';
+function topbar(s){
+  screen=s;
+  for(const [k,el] of [['home','app'],['know','know'],['find','find']])$(el).hidden=k==='home'?['know','find'].includes(s):k!==s;
+  $('nav').innerHTML=[['home','grid','Kho đề','nav','kho-de'],['know','bulb','Kiến thức','nav','kien-thuc'],['find','search','Tra cứu','nav','tra-cuu'],['saved','star','Đã lưu ('+saved().length+')','start','saved']]
+    .map(([k,ic,t,a,v])=>btn(icon(ic)+t,a,v,'flat'+(s===k?' on':''))).join('');
 }
-function go(e,m){location.hash='de'+e.id+'-'+(m+1)}
+function route(h=location.hash.slice(1)){
+  if(h==='kien-thuc')topbar('know');
+  else if(h==='tra-cuu'){topbar('find');findQ()}
+  else home();
+  scrollTo(0,0);
+}
+function nav(h){if(location.hash.slice(1)!==h)location.hash=h;else route(h)}
 
+/* ---------- Home ---------- */
 function home(){
-  app.innerHTML=`<div class="intro"><h1>Luyện đề PRM393 có giải thích</h1><span class="muted">Flutter và Dart · ${D.length-1} đề · ${total()} câu, ${D[0].qs.length} câu khác nhau. Chọn đáp án để xem ngay đúng sai và lời giải.</span></div>
-  <div class="grid">${D.map((e,k)=>{let n=done(e),right=e.qs.filter((q,m)=>ok(e,m)).length
-    return `<button class="card" type="button" data-exam="${k}"><span class="tag">${esc(e.term)}</span><strong>${esc(label(e))}</strong><span class="muted">${e.id?'':'Mỗi câu chỉ làm một lần, câu hay lặp lại xếp trước · '}${e.qs.length} câu${e.dup?' · trùng với đề '+e.dup+' trên trang gốc':''}</span><div class="bar"><i style="width:${n/e.qs.length*100}%"></i></div><span class="muted">${n?`${n}/${e.qs.length} đã làm · ${right} đúng`:'Chưa làm'}</span></button>`}).join('')}</div>${stats()}`
+  topbar('home');
+  const d=S.last,cur=S.pos[d]||0,any=Object.keys(S.done).length||cur;
+  $('app').innerHTML=`<section class="hero"><div class="cap">PRM393 · 7 đề thi</div><h1>${any?'Tiếp tục ôn tập':'Ôn tập PRM393'}</h1>
+<p>${any?`${NAMES[d]} · câu ${cur+1}/${exam(d).length} · ${count(exam(d))} câu đã làm`:`${Object.keys(BY).length} lượt câu hỏi · ${DATA.length} câu khác nhau · có bản dịch và giải thích`}</p>
+${btn((any?'Tiếp tục':'Làm đề '+NAMES[0])+icon('arrow'),'start',d,'lime')}</section>
+<div class="tiles">${[['layers','Toàn bộ câu',DATA.length+' câu riêng biệt','uniq'],['repeat','Câu lặp lại',DATA.filter(x=>x.examCount>1).length+' câu · từ 2 đề','rep'],['undo','Cần ôn lại',wrong().length+' câu','bad']]
+  .map(([ic,t,n,k])=>btn(`<span class="box">${icon(ic)}</span><span><b>${t}</b><small>${n}</small></span>`+icon('next'),'start',k,'tile')).join('')}</div>
+<div class="row"><h2>Danh sách đề</h2><select class="filter" id="filter" aria-label="Lọc đề"><option value="all">Tất cả đề</option><option value="FA26">FA26</option><option value="SU26">SU26</option><option value="SP26">SP26</option></select></div>
+<div class="list" id="list"></div>
+${stats()}
+<p class="foot">Nguồn ảnh đề · <a target="_blank" rel="noopener" href="https://www.fuflex.site/?subject=PRM393">FUFLEX</a>. ${memory?'Trình duyệt đang chặn lưu tiến độ.':'Tiến độ được lưu trên trình duyệt này.'} Chữ nhận dạng từ ảnh có thể có lỗi; đáp án và giải thích do AI soạn, hãy đối chiếu với ảnh đề và slide môn học.</p>`;
+  $('filter').value=filter;list();
 }
-
-// Splits "question\ncode" into prose and a code block when the tail looks like code.
-function qHtml(t){
-  let k=t.indexOf('\n'), tail=k<0?'':t.slice(k+1)
-  return k>=0&&/[{};=]|=>/.test(tail)?`<p class="q">${esc(t.slice(0,k))}</p><pre>${esc(tail)}</pre>`:`<p class="q">${esc(t)}</p>`
+// Share of each exam that also appears in another exam; identical wording and options only.
+function stats(){
+  const all=Object.keys(BY).length,by=n=>DATA.filter(x=>x.examCount===n).length,mx=Math.max(...DATA.map(x=>x.examCount)),parts=[];
+  for(let n=1;n<=mx;n++)parts.push(`${by(n)} câu có ở ${n} đề`);
+  return `<section class="panel stack" style="gap:12px"><h2>Thống kê câu trùng</h2>
+<p class="muted">${all} lượt câu hỏi trong ${NAMES.length} đề, ${DATA.length} câu khác nhau (${Math.round((1-DATA.length/all)*100)}% là câu lặp lại). ${parts.join(' · ')}.</p>
+<div class="scroll"><table><thead><tr><th>Đề</th><th>Số câu</th><th>Có ở đề khác</th><th>Chỉ có ở đề này</th><th>Tỉ lệ trùng</th></tr></thead><tbody>${NAMES.map((n,d)=>{const l=exam(d),r=l.filter(id=>BY[id].examCount>1).length;
+  return `<tr><td>${n}</td><td>${l.length}</td><td>${r}</td><td>${l.length-r}</td><td>${Math.round(100*r/l.length)}%</td></tr>`}).join('')}</tbody></table></div></section>`;
 }
-
-function quiz(){
-  let e=cur,q=e.qs[qi],s=st(e),chosen=s[qi],show=chosen||revealed
-  let all=e.qs.map((_,m)=>m),errs=all.filter(m=>s[m]&&!ok(e,m)),n=done(e)
-  if(!errs.length)onlyWrong=false
-  let list=onlyWrong?errs:all,prev=list.filter(m=>m<qi).pop(),next=list.find(m=>m>qi)
-  let miss=chosen&&chosen!==q.ans
-  app.innerHTML=`<div class="row"><button type="button" data-act="home">← Danh sách đề</button><span class="muted">${esc(e.term)} · ${esc(label(e))}</span></div>
-  <div class="work"><article class="panel">
-    <div class="row"><h2>Câu ${qi+1} <span class="muted">/ ${e.qs.length}</span></h2><span class="muted">${q.ans.length>1?'Chọn '+q.ans.length+' đáp án':'Chọn 1 đáp án'}</span></div>
-    ${q.in.length>1?`<span class="tag">Có ở ${q.in.length} đề: ${q.in.map(pad).join(', ')}</span>`:''}
-    ${qHtml(q.q)}
-    <div class="opts">${Object.entries(q.opts).map(([c,t])=>`<button type="button" class="opt ${show?(q.ans.includes(c)?'right':chosen?.includes(c)?'wrong':''):picks.includes(c)?'sel':''}" data-pick="${c}" ${show?'disabled':''}><b>${c}</b><span>${esc(t)}</span></button>`).join('')}</div>
-    ${show?`<div class="why ${miss?'miss':''}" role="status"><b>${chosen?(miss?'Chưa đúng, bạn chọn '+chosen+'. ':'Chính xác. '):''}Đáp án đúng: ${q.ans}</b><p>${esc(q.why)}</p></div>
-    ${q.unsure?'<div class="note">Câu này đề chưa rõ hoặc có hơn một lựa chọn hợp lý. Nên đối chiếu thêm với slide môn học.</div>':''}
-    ${q.site&&q.site!==q.ans?`<div class="note">Trang gốc ghi đáp án ${esc(q.site)}; lời giải ở đây chọn ${q.ans}.</div>`:''}`:''}
-    <div class="row"><a href="${esc(q.img||e.img+'/'+(qi+1))}" target="_blank" rel="noopener">Xem ảnh đề gốc ↗</a>${chosen?'':`<button type="button" data-act="reveal">${revealed?'Ẩn đáp án':'Xem đáp án'}</button>`}</div>
-    ${show?'':`<button type="button" class="primary full" data-act="submit" ${picks?'':'disabled'}>Nộp đáp án</button>`}
-    <div class="row"><button type="button" data-go="${prev??''}" ${prev==null?'disabled':''}>← Câu trước</button><button type="button" class="${show?'primary':''}" data-go="${next??''}" ${next==null?'disabled':''}>Câu sau →</button></div>
-  </article>
-  <aside class="panel">
-    <div class="score">${n-errs.length} đúng · ${errs.length} sai · ${e.qs.length-n} chưa làm</div>
-    <div class="bar"><i style="width:${n/e.qs.length*100}%"></i></div>
-    <div class="nums">${list.map(m=>`<button type="button" class="${m===qi?'now ':''}${s[m]?(ok(e,m)?'right':'wrong'):''}" data-go="${m}" aria-label="Câu ${m+1}">${m+1}</button>`).join('')}</div>
-    <button type="button" class="full" data-act="wrong" ${errs.length?'':'disabled'}>${onlyWrong?'Hiện tất cả câu':'Chỉ xem câu sai ('+errs.length+')'}</button>
-    <button type="button" class="full" data-act="reset">${armed?'Bấm lần nữa để xóa kết quả đề này':'Làm lại đề'}</button>
-    <span class="muted">Phím tắt: A đến D để chọn, Enter để nộp, ← → để chuyển câu.</span>
-  </aside></div>`
+function list(){
+  $('list').innerHTML=NAMES.map((n,d)=>{
+    if(filter!=='all'&&!n.includes(filter))return'';
+    const l=exam(d),v=count(l),ok=l.filter(id=>S.done[id]?.ok).length;
+    return btn(`<span class="num">${String(d+1).padStart(2,'0')}</span><div><div class="row"><b>${n}</b><small>${v}/${l.length} đã làm · ${ok} đúng</small></div>${track(v,l.length)}<small>${l.filter(id=>BY[id].examCount>1).length} câu có ở đề khác</small></div>`+icon('next'),'start',d,'exam');
+  }).join('');
 }
+document.addEventListener('change',e=>{
+  if(e.target.id==='filter'){filter=e.target.value;list()}
+  if(e.target.id==='pager'){page=+e.target.value;map()}
+});
 
+/* ---------- Learning ---------- */
+function start(m,pos){
+  mode=isNaN(m)?m:+m;
+  arr=typeof mode==='number'?exam(mode):mode==='rep'?DATA.filter(x=>x.examCount>1).map(x=>x.exams[0]):mode==='uniq'?DATA.map(x=>x.exams[0]):mode==='bad'?wrong():mode==='saved'?saved():arr;
+  if(!arr.length){
+    topbar(mode==='saved'?'saved':'home');
+    $('app').innerHTML=`<div class="panel stack" style="align-items:center;text-align:center;padding:56px 16px"><h2>${mode==='saved'?'Chưa lưu câu nào':'Chưa có câu cần ôn lại'}</h2><p class="muted">${mode==='saved'?'Bấm nút Lưu khi làm bài để gom các câu khó vào đây.':'Các câu bạn trả lời sai sẽ xuất hiện ở đây.'}</p>${btn('Về kho đề','nav','kho-de','primary')}</div>`;
+    return;
+  }
+  go(pos??(typeof mode==='number'?S.pos[mode]||0:0));
+}
+function go(j){
+  if(j<0||j>=arr.length)return;
+  i=j;const id=arr[i];
+  draft=mode==='bad'&&S.done[id]?.ok===false;
+  sel=draft?'':S.done[id]?.s||'';
+  // A chart question needs its photo straight away, unless the photo shows the answer.
+  photo=BY[id].plot.includes(id)&&!BY[id].key.includes(id);
+  if(typeof mode==='number'){S.last=mode;S.pos[mode]=j;save()}
+  page=Math.floor(i/60);render();scrollTo(0,0);
+}
 function pick(c){
-  let q=cur.qs[qi],s=st(cur)
-  if(s[qi]||revealed||!(c in q.opts))return
-  picks=q.ans.length===1?(picks===c?'':c):picks.includes(c)?picks.replace(c,''):[...picks,c].sort().join('')
-  quiz()
+  const id=arr[i],n=BY[id].answer.length;
+  if(S.done[id]&&!draft)return;
+  if(n===1)sel=c;else if(sel.includes(c))sel=sel.replace(c,'');else if(sel.length<n)sel=[...sel,c].sort().join('');
+  render();
 }
+function grade(){
+  const id=arr[i],v=view(id);
+  if(sel.length!==v.answer.length)return;
+  S.done[id]={s:sel,ok:sel===v.answer};draft=false;save();render();
+}
+function map(){
+  $('map').innerHTML=arr.slice(page*60,page*60+60).map((id,k)=>{const j=k+page*60,r=S.done[id];
+    return btn(j+1,'go',j,(r?r.ok?'ok':'err':'')+(i===j?' now':'')+(S.marks[id]?' star':''))}).join('');
+}
+function render(){
+  topbar(mode==='saved'?'saved':'learn');armed=false;
+  const id=arr[i],{x,opts,answer}=view(id),r=!draft&&S.done[id],n=arr.length,v=count(arr),bad=arr.filter(z=>S.done[z]?.ok===false).length,marked=S.marks[id],hasKey=x.key.includes(id);
+  const others=x.exams.filter(e=>e!==id);
+  $('app').innerHTML=`<div class="row">${btn(icon('back')+'Kho đề','nav','kho-de','mini')}<h3>${title(mode)}</h3>${btn('Tổng kết','summary','','mini')}</div>
+<div class="layout"><section class="panel question">
+<div class="row"><b class="cap">Câu ${i+1} / ${n}${typeof mode==='number'?'':' · '+label(id)}</b><div class="tools">
+${btn(icon('img')+(photo?'Ẩn ảnh đề':hasKey&&!r?'Ảnh đề (có đáp án)':'Xem ảnh đề'),'photo','','mini'+(photo?' on':''))}
+${btn(icon('lang')+'Bản dịch','vi','','mini'+(S.vi?' on':''))}
+${btn(icon('star')+(marked?'Đã lưu':'Lưu'),'mark','','mini'+(marked?' mark':''))}</div></div>
+<div class="chips"><span class="tag">${TOPICS[x.topic]||TOPICS.other}</span>${x.examCount>1?`<span class="tag good">Xuất hiện ở ${x.examCount} đề</span>`:''}</div>
+<h2 lang="en">${esc(x.q)}</h2><p class="vi">${esc(x.vi_q)}</p>
+${photo?`<img class="photo" data-a="zoom" data-v="${id}" src="${img(id)}" alt="Ảnh đề gốc, bấm để phóng to"><small style="text-align:center">Bấm vào ảnh để phóng to</small>`:''}
+<small>Chọn ${answer.length} đáp án</small>
+<div class="opts">${opts.map(([c,en,vi])=>{const on=sel.includes(c),cls=r?answer.includes(c)?'ok':on?'err':'':on?'chosen':'';
+  return `<button class="option ${cls}" data-a="pick" data-v="${c}" aria-pressed="${on}"><b>${c}</b><span><span lang="en">${esc(en)}</span><span class="vi">${esc(vi)}</span></span>${on?icon('check'):''}</button>`}).join('')}</div>
+${r?`<div class="feedback ${r.ok?'ok':'err'}">${r.ok?'Đúng':'Chưa đúng'} · đáp án ${[...answer].join(', ')}</div>${why(id)}${others.length?`<div class="chips"><small>Câu này còn nằm ở:</small>${others.map(e=>btn(label(e),'jump',e,'tag')).join('')}</div>`:''}`:''}
+<div class="row bar">${btn(icon('back')+'Trước','go',i-1,'',!i)}${r?btn('Làm lại','retry'):btn('Kiểm tra','grade','','primary',sel.length!==answer.length)}${btn(i===n-1?'Tổng kết':'Tiếp'+icon('next'),i===n-1?'summary':'go',i+1,r?'primary':'')}</div>
+<small class="keys"><kbd>A</kbd>–<kbd>D</kbd> chọn đáp án · <kbd>Enter</kbd> kiểm tra hoặc sang câu sau · <kbd>←</kbd> <kbd>→</kbd> chuyển câu</small>
+</section>
+<aside class="panel sidebar"><div class="row"><h3>Tiến độ</h3><b>${v}/${n} câu</b></div>${track(v,n)}
+<div class="row"><small>Đúng · ${v-bad}</small><small>Cần ôn · ${bad}</small></div>
+${n>60?`<select id="pager" aria-label="Nhóm câu">${Array.from({length:Math.ceil(n/60)},(_,k)=>`<option value="${k}" ${k===page?'selected':''}>Câu ${k*60+1} – ${Math.min(n,k*60+60)}</option>`).join('')}</select>`:''}
+<div class="map" id="map"></div><small>Chấm vàng là câu đã lưu.</small>
+${btn('Đến câu chưa làm','unseen','','mini',v===n)}</aside></div>`;
+  map();
+}
+function summaryView(){
+  topbar('summary');armed=false;
+  const done=arr.filter(id=>S.done[id]),ok=done.filter(id=>S.done[id].ok).length,bad=done.length-ok;
+  $('app').innerHTML=`<section class="panel stack"><div class="cap">${title(mode)} · tổng kết</div><div class="score">${ok} / ${arr.length}</div>${track(ok,arr.length)}
+<p>${done.length} / ${arr.length} câu đã làm · ${ok} đúng · ${bad} cần ôn lại</p>
+<div class="chips">${btn('Tiếp tục','go',i,'primary')}${btn(`Ôn lại ${bad} câu sai`,'reviewBad','','',!bad)}${btn('Làm lại bộ này','restart')}${btn('Về kho đề','nav','kho-de')}</div></section>`;
+  scrollTo(0,0);
+}
+const A={
+  nav,pick,grade,start:v=>start(v),more(){limit+=PAGE;findQ()},
+  go:v=>go(+v),
+  jump:id=>start(exOf(id),noOf(id)-1),
+  retry(){sel='';draft=true;photo=false;render()},
+  photo(){photo=!photo;render()},
+  vi(){S.vi=!S.vi;save();document.body.classList.toggle('novi',!S.vi);render()},
+  mark(){const id=arr[i];if(S.marks[id])delete S.marks[id];else S.marks[id]=1;save();render()},
+  unseen(){go(arr.findIndex(id=>!S.done[id]))},
+  summary:summaryView,
+  reviewBad(){arr=arr.filter(id=>S.done[id]?.ok===false);mode='bad';go(0)},
+  restart(v,b){ // two clicks instead of a confirm() box, which the viewer frame blocks
+    if(!armed){armed=true;b.textContent=`Bấm lần nữa để xóa kết quả ${arr.length} câu`;return}
+    arr.forEach(id=>delete S.done[id]);save();go(0);
+  },
+  zoom(id){const im=$('large');im.src=img(id);im.className='';$('viewer').showModal()},
+  closeViewer(){$('viewer').close()},
+  expand(){const all=[...document.querySelectorAll('details.topic')],open=all.some(d=>!d.open);all.forEach(d=>d.open=open);$('expand').textContent=open?'Thu gọn tất cả chủ đề':'Mở tất cả chủ đề'}
+};
+document.addEventListener('click',e=>{
+  if(e.target.id==='large'){e.target.classList.toggle('zoom');return}
+  if(e.target.id==='viewer'){$('viewer').close();return}
+  const b=e.target.closest('[data-a]');
+  if(b&&!b.disabled)A[b.dataset.a](b.dataset.v,b);
+});
+document.addEventListener('keydown',e=>{
+  if(!['learn','saved'].includes(screen)||!$('map')||$('viewer').open||e.target.matches('input,select,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;
+  const c=e.key.toUpperCase(),id=arr[i];
+  if(c==='ARROWLEFT')go(i-1);
+  else if(c==='ARROWRIGHT')go(i+1);
+  else if(c.length===1&&ABC.slice(0,Object.keys(BY[id].o).length).includes(c))pick(c);
+  else if(c==='ENTER'&&e.target.tagName!=='BUTTON'){if(S.done[id]&&!draft)go(i+1);else grade()}
+  else return;
+  e.preventDefault();
+});
 
-// Locks in the current selection; nothing is recorded before this.
-function submit(){
-  if(!cur||!picks||st(cur)[qi]||revealed)return
-  st(cur)[qi]=picks;save();overall();quiz()
+/* ---------- Lookup ---------- */
+function findQ(){
+  const s=fold($('search').value.trim()),e=$('exam').value,t=$('topic').value;
+  const a=DATA.filter(x=>(!s||x.text.includes(s))&&(!e||x.num[e]!=null)&&(!t||x.topic===t)&&(!$('rep').checked||x.examCount>1)&&(!$('diff').checked||x.agrees!==true||x.confidence==='low'));
+  if(e)a.sort((p,q)=>p.num[e]-q.num[e]);
+  $('count').textContent=a.length+' câu';
+  $('hits').innerHTML=a.slice(0,limit).map(x=>{
+    const id=e?e+'-'+x.num[e]:x.exams[0],v=view(id);
+    return `<article class="panel hit"><div class="chips">${x.exams.map(q=>btn(icon('img')+label(q),'zoom',q,'tag')).join('')}<span class="tag">${TOPICS[x.topic]||TOPICS.other}</span></div>
+<h3 lang="en">${esc(x.q)}</h3><p class="vi">${esc(x.vi_q)}</p>
+<div class="opts">${v.opts.map(([c,en,vi])=>`<div class="option ${v.answer.includes(c)?'ok':''}"><b>${c}</b><span><span lang="en">${esc(en)}</span><span class="vi">${esc(vi)}</span></span></div>`).join('')}</div>
+${why(id)}<div>${btn('Làm câu này trong đề'+icon('next'),'jump',id,'mini')}</div></article>`;
+  }).join('')||'<p class="panel">Không có câu nào khớp. Hãy bỏ bớt điều kiện lọc.</p>';
+  $('more').hidden=a.length<=limit;
+  $('more').textContent=`Hiện thêm ${Math.min(PAGE,a.length-limit)} câu`;
 }
+for(const id of['search','exam','topic','rep','diff'])$(id).addEventListener('input',()=>{limit=PAGE;findQ()});
 
-function route(){
-  let m=/^#de(\d+)-(\d+)$/.exec(location.hash),e=m&&D.find(x=>x.id==m[1])
-  picks='';revealed=false;armed=false
-  if(e&&e.qs[m[2]-1]){if(cur!==e)onlyWrong=false;cur=e;qi=m[2]-1;quiz()}else{cur=null;home()}
-  overall();scrollTo(0,0)
-}
-
-document.getElementById('home').onclick=()=>{location.hash=''}
-app.onclick=ev=>{
-  let b=ev.target.closest('button');if(!b||b.disabled)return
-  let d=b.dataset
-  if(d.exam){let e=D[d.exam],f=e.qs.findIndex((_,m)=>!st(e)[m]);go(e,Math.max(0,f))}
-  else if(d.pick)pick(d.pick)
-  else if(d.go)go(cur,+d.go)
-  else if(d.act==='submit')submit()
-  else if(d.act==='home')location.hash=''
-  else if(d.act==='reveal'){revealed=!revealed;picks='';quiz()}
-  else if(d.act==='wrong'){onlyWrong=!onlyWrong;let s=st(cur),f=cur.qs.findIndex((_,m)=>s[m]&&!ok(cur,m));if(onlyWrong&&f!==qi)go(cur,f);else quiz()}
-  else if(d.act==='reset'){if(!armed){armed=true;quiz()}else{S[cur.id]={};save();onlyWrong=false;armed=false;if(qi)go(cur,0);else route()}}
-}
-onkeydown=ev=>{
-  if(!cur||ev.ctrlKey||ev.metaKey||ev.altKey)return
-  if(ev.key==='ArrowRight'||ev.key==='ArrowLeft')app.querySelector('article .row:last-child button'+(ev.key==='ArrowLeft'?':first-child':':last-child'))?.click()
-  else if(ev.key==='Enter'&&!ev.target.closest('button')){submit()}
-  else if(/^[a-h]$/i.test(ev.key))pick(ev.key.toUpperCase())
-}
-onhashchange=route
-fetch('data.json').then(r=>r.json()).then(d=>{D=prep(d);route()}).catch(()=>{app.innerHTML='<p>Không tải được bộ câu hỏi. Hãy tải lại trang.</p>'})
+/* ---------- Boot ---------- */
+const inline=$('data');
+(inline?Promise.resolve(JSON.parse(inline.textContent)):fetch('data.json').then(r=>r.json())).then(d=>{
+  DATA=d;
+  for(const x of d){
+    x.num={};for(const id of x.exams){BY[id]=x;x.num[exOf(id)]??=noOf(id)}
+    x.examCount=Object.keys(x.num).length;
+    x.text=fold([x.q,x.vi_q,...Object.values(x.o),...Object.values(x.vi_opts||{}),x.explain].join(' '));
+  }
+  NAMES.forEach((n,k)=>$('exam').add(new Option(n,k)));
+  for(const k in TOPICS)if(d.some(x=>x.topic===k))$('topic').add(new Option(TOPICS[k],k));
+  document.body.classList.toggle('novi',!S.vi);
+  const probe=new Image();probe.onerror=()=>document.body.classList.add('noimg');probe.src=img('0-1');
+  route();
+}).catch(()=>{$('app').innerHTML='<p class="panel">Không tải được dữ liệu câu hỏi. Hãy tải lại trang.</p>'});
+addEventListener('hashchange',()=>route());
 </script>
 </body>
 </html>
